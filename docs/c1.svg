@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+<title id="title">First-token delay as the other tenant gets busier</title>
+<desc id="desc">Fixed Granite 4.2 8B tenant, p90 in milliseconds. Two panels show the H100 and A100 separately. Open symbols mark lower bounds. See explorer/example.csv for all values.</desc>
+<rect width="1000" height="460" rx="18" fill="#101e39"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f6f9ff">
+<text x="36" y="47" font-size="24" font-weight="700">Delay to first token</text>
+<text x="36" y="73" font-size="15" fill="#c4d4ed">Fixed tenant · 90th percentile (ms) · Granite 4.2 8B × 2</text>
+<path d="M644 40h28" stroke="#5ee6c1" stroke-width="3"/>
+<text x="680" y="45" font-size="16">MPS</text>
+<path d="M747 40h28" stroke="#ffb574" stroke-width="3"/>
+<text x="783" y="45" font-size="16">time-slicing</text>
+<text x="644" y="73" font-size="14" fill="#c4d4ed">Open symbols indicate lower bounds</text>
+<text x="86" y="119" font-size="20" font-weight="bold">H100</text>
+<text x="162" y="118" font-size="14" fill="#c4d4ed">Fixed rate 1.6557 req/s</text>
+<path d="M86 370.0h386" stroke="#364865"/>
+<text x="74" y="375.0" font-size="14" text-anchor="end" fill="#c4d4ed">0</text>
+<path d="M86 326.0h386" stroke="#364865"/>
+<text x="74" y="331.0" font-size="14" text-anchor="end" fill="#c4d4ed">200</text>
+<path d="M86 282.0h386" stroke="#364865"/>
+<text x="74" y="287.0" font-size="14" text-anchor="end" fill="#c4d4ed">400</text>
+<path d="M86 238.0h386" stroke="#364865"/>
+<text x="74" y="243.0" font-size="14" text-anchor="end" fill="#c4d4ed">600</text>
+<path d="M86 194.0h386" stroke="#364865"/>
+<text x="74" y="199.0" font-size="14" text-anchor="end" fill="#c4d4ed">800</text>
+<path d="M86 150.0h386" stroke="#364865"/>
+<text x="74" y="155.0" font-size="14" text-anchor="end" fill="#c4d4ed">1000</text>
+<text x="86.0" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">0</text>
+<text x="150.33333333333331" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">1</text>
+<text x="214.66666666666666" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">2</text>
+<text x="279.0" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">3</text>
+<text x="343.3333333333333" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">4</text>
+<text x="407.6666666666667" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">5</text>
+<text x="472.0" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">6</text>
+<text x="279" y="430" font-size="15" text-anchor="middle">Neighbour offered rate (requests/s)</text>
+<polyline points="157.01,349.47 228.02,345.79 245.78,344.52 263.53,336.90 299.03,334.26 370.04,334.22 441.06,341.43" fill="none" stroke="#5ee6c1" stroke-width="2.5"/>
+<circle cx="157.01" cy="349.47" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="228.02" cy="345.79" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="245.78" cy="344.52" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="263.53" cy="336.90" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="299.03" cy="334.26" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="370.04" cy="334.22" r="4" stroke="#5ee6c1" stroke-width="2" fill="#101e39"/>
+<circle cx="441.06" cy="341.43" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<polyline points="157.01,335.99 228.02,333.48 245.78,331.75 263.53,177.02 299.03,334.40 370.04,339.72 441.06,333.48" fill="none" stroke="#ffb574" stroke-width="2.5"/>
+<rect x="153.01" y="331.99" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="224.02" y="329.48" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="241.78" y="327.75" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="259.53" y="173.02" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="295.03" y="330.40" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#101e39"/>
+<rect x="366.04" y="335.72" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#101e39"/>
+<rect x="437.06" y="329.48" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<text x="562" y="119" font-size="20" font-weight="bold">A100</text>
+<text x="638" y="118" font-size="14" fill="#c4d4ed">Fixed rate 0.7380 req/s</text>
+<path d="M562 370.0h386" stroke="#364865"/>
+<text x="550" y="375.0" font-size="14" text-anchor="end" fill="#c4d4ed">0</text>
+<path d="M562 326.0h386" stroke="#364865"/>
+<text x="550" y="331.0" font-size="14" text-anchor="end" fill="#c4d4ed">200</text>
+<path d="M562 282.0h386" stroke="#364865"/>
+<text x="550" y="287.0" font-size="14" text-anchor="end" fill="#c4d4ed">400</text>
+<path d="M562 238.0h386" stroke="#364865"/>
+<text x="550" y="243.0" font-size="14" text-anchor="end" fill="#c4d4ed">600</text>
+<path d="M562 194.0h386" stroke="#364865"/>
+<text x="550" y="199.0" font-size="14" text-anchor="end" fill="#c4d4ed">800</text>
+<path d="M562 150.0h386" stroke="#364865"/>
+<text x="550" y="155.0" font-size="14" text-anchor="end" fill="#c4d4ed">1000</text>
+<text x="562.0" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">0</text>
+<text x="626.3333333333334" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">0.5</text>
+<text x="690.6666666666666" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">1</text>
+<text x="755.0" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">1.5</text>
+<text x="819.3333333333333" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">2</text>
+<text x="883.6666666666667" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">2.5</text>
+<text x="948.0" y="394" text-anchor="middle" font-size="14" fill="#c4d4ed">3</text>
+<text x="755" y="430" font-size="15" text-anchor="middle">Neighbour offered rate (requests/s)</text>
+<polyline points="625.30,315.55 688.61,306.33 704.43,302.40 720.26,277.22 751.91,280.31 815.22,248.74 878.52,247.97" fill="none" stroke="#5ee6c1" stroke-width="2.5"/>
+<circle cx="625.30" cy="315.55" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="688.61" cy="306.33" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="704.43" cy="302.40" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="720.26" cy="277.22" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="751.91" cy="280.31" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<circle cx="815.22" cy="248.74" r="4" stroke="#5ee6c1" stroke-width="2" fill="#101e39"/>
+<circle cx="878.52" cy="247.97" r="4" stroke="#5ee6c1" stroke-width="2" fill="#5ee6c1"/>
+<polyline points="625.30,269.60 688.61,257.71 704.43,249.15 720.26,244.13 751.91,257.12 815.22,260.39 878.52,241.00" fill="none" stroke="#ffb574" stroke-width="2.5"/>
+<rect x="621.30" y="265.60" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="684.61" y="253.71" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="700.43" y="245.15" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="716.26" y="240.13" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+<rect x="747.91" y="253.12" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#101e39"/>
+<rect x="811.22" y="256.39" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#101e39"/>
+<rect x="874.52" y="237.00" width="8" height="8" stroke="#ffb574" stroke-width="2" fill="#ffb574"/>
+</g></svg>

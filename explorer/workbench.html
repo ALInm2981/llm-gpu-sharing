@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Sharing Data Workbench</title>
+<meta name="description" content="Browse, filter and chart the measured multi-tenant LLM inference runs (H100 and A100, time-slicing and MPS).">
+<link rel="icon" href="data:,">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/finder.css">
+<script defer src="terminology.js"></script>
+</head>
+<body>
+<a id="skip-link" class="skip-link" href="#main">Skip to workbench content</a>
+<nav class="tabs" id="tabs" aria-label="Workbench views">
+  <a href="#start" data-view="start">Find workloads</a>
+  <a href="#results" data-view="results">Runs</a>
+  <a href="#chart" data-view="chart">Chart</a>
+  <a href="#compare" data-view="compare">Compare</a>
+  <details class="more-views">
+    <summary>More</summary>
+    <div>
+      <a href="#pivot" data-view="pivot">Group and summarise</a>
+      <a href="#questions" data-view="questions">Saved selections</a>
+      <a href="#export" data-view="export">Export</a>
+      <a href="#about" data-view="about">About and checks</a>
+      <a href="#thesis" data-view="thesis">Thesis context</a>
+      <div class="workbench-actions row">
+        <button id="copylink" class="ghost" type="button" title="Copy a link to this view and its settings">Copy link</button>
+        <button data-theme-control class="ghost" type="button">Theme</button>
+      </div>
+    </div>
+  </details>
+  <a class="section-link" href="index.html">Overview</a>
+  <a href="dataset.html">Download data</a>
+</nav>
+<div id="status" class="status" role="status">Loading data…</div>
+<div class="layout">
+  <aside id="filters" class="filters" aria-label="Filter"></aside>
+  <main id="main" class="main" aria-label="GPU sharing workbench" tabindex="-1"></main>
+</div>
+<noscript>This workbench requires JavaScript.</noscript>
+<script>
+document.getElementById("skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.getElementById("main").focus();
+});
+if (location.protocol === "file:") {
+  document.getElementById("status").textContent = "Serve the repository with python -m http.server 8765, then open /explorer/workbench.html.";
+}
+</script>
+<script type="module" src="js/app.js?v=4"></script>
+</body>
+</html>

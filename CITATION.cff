@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this dataset and record the repository revision used in your analysis."
+title: "Empirical Evaluation of Multi-Tenant LLM Inference under GPU Sharing"
+type: dataset
+repository-code: "https://github.com/ALInm2981/llm-gpu-sharing"
+url: "https://github.com/ALInm2981/llm-gpu-sharing"
+authors:
+  - family-names: Nejadmalayeri
+    given-names: Ali
+    affiliation: "The University of Melbourne"
+year: 2026
+keywords:
+  - LLM inference
+  - GPU sharing
+  - benchmarking
+  - multi-tenancy

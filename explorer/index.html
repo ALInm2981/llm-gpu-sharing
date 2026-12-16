@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM GPU Sharing | Research Explorer</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Explore measured multi-tenant LLM inference on NVIDIA H100 and A100 GPUs at the University of Melbourne.">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <script defer src="example.js"></script>
+  <script defer src="js/overview.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="index.html"><span class="chip" aria-hidden="true"></span> LLM GPU Sharing</a>
+      <nav aria-label="Research tools">
+        <a href="workbench.html#start">Workbench</a>
+        <a href="dataset.html">Download data</a>
+        <a href="https://github.com/ALInm2981/llm-gpu-sharing">GitHub ↗</a>
+        <button class="theme-switch" data-theme-control type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Explore LLM inference on shared GPUs</h1>
+      <p>Explore measured latency, throughput, energy and GPU activity across NVIDIA H100 and A100 experiments run on the University of Melbourne&rsquo;s Spartan HPC.</p>
+      <div class="actions">
+        <a class="button primary" href="workbench.html#start">Find workloads <span aria-hidden="true">&rarr;</span></a>
+        <a class="button secondary" href="workbench.html#results">Browse runs directly</a>
+        <a class="button secondary" href="#reading-runs">How to read Runs</a>
+      </div>
+    </section>
+
+    <aside id="local-help" tabindex="-1" hidden class="example">
+      <strong>Start a local server to use the workbench.</strong>
+      <p>From the repository root run <code>python -m http.server 8765 --bind 127.0.0.1</code>, then
+      <a href="http://127.0.0.1:8765/explorer/workbench.html">open the workbench</a>.</p>
+    </aside>
+    <dl class="stats" aria-label="Dataset coverage">
+      <div><dt>5,644</dt><dd>GPU-specific scenarios</dd></div>
+      <div><dt>16</dt><dd>Observed model IDs <small>24 model metadata entries</small></dd></div>
+      <div><dt>22,011</dt><dd>Tenant-level metric records <small>Primary metrics table</small></dd></div>
+    </dl>
+
+    <section aria-labelledby="how-to">
+      <h2 id="how-to">Explore with the workbench</h2>
+      <div class="next">
+        <a href="workbench.html#results"><strong>Browse tested configurations</strong><span>Look up a scenario, run or attempt ID, or filter by GPU, model, engine version or sharing mode.</span></a>
+        <a href="workbench.html#chart"><strong>Chart measurements</strong><span>Plot a metric against offered load or another measured field.</span></a>
+        <a href="workbench.html#compare"><strong>Compare configurations</strong><span>Inspect up to four selections side by side and check which runs contribute.</span></a>
+        <a href="dataset.html"><strong>Download data</strong><span>Get analysis tables, sample logs or the release parts for a scenario.</span></a>
+      </div>
+    </section>
+
+    <section class="example" aria-labelledby="reading-runs">
+      <h2 id="reading-runs">How to read Runs</h2>
+      <p>A <strong>scenario</strong> describes a tested configuration on one GPU type. A <strong>run</strong> is an experiment for that configuration. An <strong>attempt</strong> is one execution of the run. A <strong>level</strong> is one measured load setting within that attempt.</p>
+      <div class="table-scroll" role="region" aria-label="Runs column guide" tabindex="0">
+        <table class="runs-guide">
+          <thead><tr><th scope="col">Column</th><th scope="col">How to read it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Scenario and GPU</th><td>Keep the GPU with the ID. Use the <strong>+</strong> under <strong>Runs</strong> to expand a scenario.</td></tr>
+            <tr><th scope="row">Sharing mode and Experiment</th><td>Sharing mode describes how the model services use the GPU. Experiment names describe what the configuration tested. The code in parentheses lets you find it in the catalogue.</td></tr>
+            <tr><th scope="row">Models</th><td><strong>Medium dense 8B (granite-4.2-8b)</strong> gives the catalogue size class, architecture, parameter count and model name. Mixture-of-experts (MoE) counts are total parameters. Tenant A and Tenant B identify the model services as recorded in that run.</td></tr>
+            <tr><th scope="row">Planned load</th><td>Use the tenant letter to match each load to its model. A plan such as <strong>fixed 0.3</strong> means 30% of the relevant solo capacity in a fraction-based run. Plans may also use concurrent clients, agents or an explicit rate. Expand the run to check the recorded load and units.</td></tr>
+            <tr><th scope="row">Measured levels</th><td>Counts distinct attempt-and-level pairs included by your filters. Two model rows at the same level count as one level. An excluded run stays visible under its scenario with the reason.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Try these workflows</h3>
+      <ol class="run-workflows">
+        <li>
+          <h4>Find a scenario from an ID</h4>
+          <p>In <a href="workbench.html#results">Runs</a>, enter <code>H100-2140</code> under <strong>Scenario, run or attempt ID</strong> and choose <strong>Find ID</strong>. Open the run ID to see its configuration and attempts, or expand the run with <strong>+</strong> to scan its measured levels in place.</p>
+        </li>
+        <li>
+          <h4>Filter for a model and sharing mode</h4>
+          <p>Select <strong>H100</strong> under GPU, <strong>MPS without compute caps</strong> under Sharing mode and <strong>Medium dense 8B</strong> under Model on the GPU. Expand <strong>Advanced filters → Tenant role B</strong> to require a second model. <a href="workbench.html#results&amp;state=%7B%22s%22%3A%7B%22node%22%3A%5B%22H100%22%5D%2C%22setting%22%3A%5B%22MPS%22%5D%2C%22tenants%22%3A%5B%7B%22model_id%22%3A%5B%22D-M%22%5D%7D%5D%7D%7D">Try the H100 MPS model filter</a>.</p>
+        </li>
+        <li>
+          <h4>Compare the same workload under two sharing modes</h4>
+          <p>Open <a href="workbench.html#results&amp;state=%7B%22s%22%3A%7B%22scenario_id%22%3A%5B%22H100-2140%22%2C%22H100-2142%22%5D%7D%7D">H100-2140 and H100-2142 in Runs</a>. Both use two medium dense 8B services. Tenant B stays at 0.3 of solo capacity while tenant A changes. Open both runs and compare tenant B at the same recorded load for tenant A. These are the H100 runs behind the chart below.</p>
+        </li>
+        <li>
+          <h4>Read a latency lower bound</h4>
+          <p>Open <a href="workbench.html#run&amp;state=%7B%22r%22%3A%7B%22node%22%3A%22H100%22%2C%22run_id%22%3A%22tq_s5_DMDM_mps_n30%22%2C%22focus%22%3A%22HARN_spartan-gpgpu172_20261019_004854%2Ftq_s5_DMDM_mps_n30_a1%7C2%7CB%22%7D%7D">H100-2140, level 2, tenant B</a>. It recorded 496 requests sent and 495 finished. First-token p90 describes the time by which about 90% of eligible requests began streaming. The source data marks this p90 as <strong>≥162.641 ms</strong>. Read that as at least 162.641 ms. Check completion and the lower-bound marker before comparing latency. A dash indicates an unavailable measurement.</p>
+        </li>
+        <li>
+          <h4>Recognize concurrent agents in a load column</h4>
+          <p>Open <a href="workbench.html#results&amp;state=%7B%22s%22%3A%7B%22scenario_id%22%3A%5B%22H100-1592%22%2C%22H100-1595%22%5D%7D%7D">H100-1592 and H100-1595</a> and compare the first level for tenant A. Both record <code>agents=4</code>, meaning four concurrent agents in the replay. The first scenario runs alone. The second shares the GPU with a neighbour whose load is expressed as a fraction.</p>
+        </li>
+        <li>
+          <h4>Check why a run was excluded</h4>
+          <p>Expand <a href="workbench.html#results&amp;state=%7B%22s%22%3A%7B%22scenario_id%22%3A%5B%22H100-0015%22%5D%7D%7D">H100-0015</a> and look for <code>rc_ps_par1_pair40_g1</code>. Its newest attempt has no request data after a start failure. Open the run ID to inspect its attempts. To include any attempt with request records, use <strong>Advanced filters → Runs → Attempts</strong>.</p>
+        </li>
+        <li>
+          <h4>Export the filtered measurements</h4>
+          <p>After filtering, use <strong>Levels CSV (with measured values)</strong> for the matching model-level rows. Keep GPU, attempt, level and tenant when joining model measurements. GPU-level metrics cover the shared device and appear once per attempt and level in this export. Use <strong>Left-out CSV</strong> to review exclusion reasons.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="example" aria-labelledby="example-title">
+      <div class="example-header">
+        <div>
+          <h2>Example comparison: first-token latency at different loads</h2>
+          <p>Two services running the same medium dense 8B model (Granite 4.2 8B) share a GPU under vLLM. The chart compares time-slicing and NVIDIA CUDA Multi-Process Service (MPS). It varies the neighbour&rsquo;s offered rate while holding the measured tenant&rsquo;s offered rate fixed within each GPU.</p>
+        </div>
+        <label class="gpu-picker">GPU <select id="gpu"><option>H100</option><option>A100</option></select></label>
+      </div>
+      <div class="plot">
+        <div class="plot-title">Time to first token, p90 (ms)</div>
+        <div class="legend"><span class="mps">MPS</span><span class="slicing">Time-slicing</span><span class="bound">Lower bound (&ge;)</span></div>
+        <canvas id="chart" role="img" aria-label="P90 time to first token against neighbour offered rate. Exact values are available in the data table."></canvas>
+        <div class="x-label">Neighbour offered rate (requests/s)</div>
+      </div>
+      <div class="below">
+        <p>Open markers show lower bounds. Expand the table to check completion counts and source runs.</p>
+        <a class="button secondary" href="example.csv" download>Download example CSV</a>
+      </div>
+      <details>
+        <summary>View chart data</summary>
+        <div class="table-scroll">
+          <table>
+            <caption id="table-caption"></caption>
+            <thead><tr><th scope="col">Level</th><th scope="col">Sharing mode</th><th scope="col">Tenant rate (req/s)</th><th scope="col">Neighbour rate (req/s)</th><th scope="col">TTFT p90 (ms)</th><th scope="col">Finished / sent</th><th scope="col">Scenario</th></tr></thead>
+            <tbody id="points"></tbody>
+          </table>
+        </div>
+      </details>
+      <noscript><p>Enable JavaScript to display the chart or use the example CSV.</p></noscript>
+    </section>
+
+    <section class="example" aria-labelledby="guides-title">
+      <h2 id="guides-title">Examples and guides</h2>
+      <p><a href="workbench.html#chart&amp;state=%7B%22s%22%3A%7B%22scenario_id%22%3A%5B%22H100-2140%22%2C%22H100-2142%22%2C%22A100-3460%22%2C%22A100-3462%22%5D%2C%22tenants%22%3A%5B%7B%22planned_role%22%3A%5B%22rising%22%5D%7D%2C%7B%22planned_role%22%3A%5B%22fixed%22%5D%7D%5D%7D%2C%22c%22%3A%7B%22x%22%3A%22rate%40A%22%2C%22y%22%3A%22ttft_p90_ms%22%2C%22role%22%3A%22B%22%2C%22type%22%3A%22lines%22%7D%2C%22ms%22%3Atrue%7D">Open the comparison in Chart</a> to inspect the measured levels on both GPUs.</p>
+      <p><a href="../docs/research-walkthrough.md">Research walkthrough</a> · <a href="../docs/glossary.md">Glossary</a> · <a href="../docs/methodology.md">Methods</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">Ali Nejadmalayeri · University of Melbourne · Spartan HPC · <a href="https://github.com/ALInm2981/llm-gpu-sharing/blob/main/CITATION.cff">Cite this research</a></div></footer>
+</body>
+</html>
