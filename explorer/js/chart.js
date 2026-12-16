@@ -132,7 +132,7 @@ export function draw(el, points, opts) {
     margin: { l: 60, r: 16, t: 40 + (opts.title ? 26 : 0), b: 60 }, height,
     hovermode: "closest", hoverlabel: { bgcolor: th.surface, bordercolor: th.axis, font: { color: th.ink, size: 12 } },
     showlegend: opts.legend !== false,
-    legend: { orientation: "h", y: -0.12 - 0.04 / rows, yanchor: "top", x: 0, font: { size: fs - 1, color: th.ink2 } },
+    legend: { orientation: "h", y: -0.28 / rows, yanchor: "top", x: 0, font: { size: fs - 1, color: th.ink2 } },
     grid: { rows, columns: cols, pattern: "independent", xgap: 0.08, ygap: 0.22 / Math.max(1, rows - 0.5) },
     annotations: [], shapes: [], barmode: "group", boxmode: "group",
   };

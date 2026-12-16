@@ -19,7 +19,7 @@ Ask how the fixed tenant's p90 time to first token changes as a second tenant's 
 - Keep GPU type in every key. Join tenant metrics by attempt ID, level and tenant. Join GPU telemetry once per attempt and level. A filter role can map to a different physical tenant letter. Check `role_of` before interpreting the selection.
 - The default `newest_ok` policy uses the latest attempt only if successful. It never falls back to an earlier success. Use `all_with_data` explicitly for partial-run analysis. Keep flagged rows visible and give reasons for exclusions.
 - Compare equivalent models, engines, memory budgets, request shapes, load rules and levels. Distinguish configured fractions from measured rates. Never pool the GPU types, count a shared GPU's energy for each tenant, or infer request-level percentiles by averaging per-level percentiles.
-- Only the four sample runs have original request logs in the checkout. Use [the source inventory](data/raw-sources.csv) for wider provenance. If a question needs unavailable raw records, say which files would be required.
+- The checkout has 56 original request logs from four sample runs. For wider coverage, use the [raw member index](data/members.csv.gz) to find request and event logs, GPU telemetry and host time series by scenario and attempt. Download and extract a scenario with `python download.py --scenario H100-2140 --gh --extract` using an authenticated GitHub CLI while the repository is private. See the [raw download guide](docs/raw-download.md). Distinguish files absent from the member index from files that are available but have yet to be downloaded.
 
 ## Presenting results
 

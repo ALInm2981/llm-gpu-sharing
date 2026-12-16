@@ -2,7 +2,7 @@
 
 **How much does a second language model change the latency, throughput and energy use of the first?** Explore 5,644 configurations measured on NVIDIA H100 and A100 GPUs. Compare time-slicing and NVIDIA Multi-Process Service (MPS), inspect the individual runs, or test your own hypothesis with the data.
 
-[**Open the explorer**](#explore-with-a-browser) · [Download tables](data/README.md) · [Methods](docs/methodology.md) · [Data dictionary](docs/data-dictionary.md) · [Limitations](docs/limitations.md)
+[**Open the explorer**](#explore-with-a-browser) · [Download tables](data/README.md) · [Raw downloads](docs/raw-download.md) · [Methods](docs/methodology.md) · [Data dictionary](docs/data-dictionary.md) · [Limitations](docs/limitations.md)
 
 ![The fixed tenant's p90 first-token delay at seven neighbour rates on H100 and A100 GPUs. Open markers are lower bounds.](docs/c1.svg)
 
@@ -57,7 +57,19 @@ python verify.py
 python -m unittest discover -s tests
 ```
 
-The [agent guide](AGENTS.md) includes a walkthrough for AI-assisted research. The [source inventory](data/raw-sources.csv) lists the original bundles and work files behind the catalogue. This checkout includes 56 raw request logs. The full archive is pending a distribution review.
+The [agent guide](AGENTS.md) includes a walkthrough for AI-assisted research.
+
+## Download raw measurements
+
+The checkout includes [56 original request logs](data/sample/index.csv) for the four walkthrough runs. The [v1.0.0 GitHub release](https://github.com/ALInm2981/llm-gpu-sharing/releases/tag/v1.0.0) groups 40,439 unchanged files into 43 tar archives (2.98 GB). The release covers 27,957,796 requests across recorded attempts, 1,939 hook events, NVML and DCGM GPU telemetry, and host time series. Check the [member index](data/members.csv.gz) for file-level coverage.
+
+With GitHub CLI authenticated to the private repository, download the parts needed for a scenario and extract its files.
+
+```sh
+python download.py --scenario H100-2140 --gh --extract
+```
+
+If the release becomes public, omit `--gh`. See the [raw download guide](docs/raw-download.md) for other scopes and verification.
 
 ## Research and attribution
 

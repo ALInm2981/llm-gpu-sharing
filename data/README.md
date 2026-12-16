@@ -33,6 +33,8 @@ python examples/reproduce.py
 python verify.py --scenario H100-2140
 ```
 
-The [raw source inventory](raw-sources.csv) maps 6,156 bundles and 1,409 files from 49 unfinished attempts to their SHA-256 fingerprints. The `path` column is relative to the original campaign root. State-only rows have no corresponding request bundle. The inventory documents provenance and does not include the full archive. If you already hold that archive, run `python verify.py --raw-root PATH` with the directory that contains `results/`. Add `--scenario H100-2140` to restrict the raw check.
+For other runs, consult [the raw download guide](../docs/raw-download.md). The release archives contain unchanged non-empty request and event logs, NVML and DCGM GPU telemetry, and host time series. Each tar member preserves its original bytes, including any existing gzip compression. The [archive manifest](archives.csv) identifies the downloadable parts, and the [member index](members.csv.gz) maps their contents to the run catalogue and original source paths. Check the member index before assuming that a catalogued attempt has a particular raw file.
+
+The [raw source inventory](raw-sources.csv) maps 6,156 bundles and 1,409 files from 49 unfinished attempts to their SHA-256 fingerprints. The `path` column is relative to the original campaign root. State-only rows have no corresponding request bundle. Use this inventory to trace the original campaign containers and unfinished work files. If you hold the original campaign data, run `python verify.py --raw-root PATH` with the directory that contains `results/`. Add `--scenario H100-2140` to restrict the raw check.
 
 The [snapshot manifest](manifest.json) covers the data files and the explorer's browser exports. Run `python verify.py` from the repository root to check them. See [methods](../docs/methodology.md), [field definitions](../docs/data-dictionary.md) and [limitations](../docs/limitations.md) for interpretation.

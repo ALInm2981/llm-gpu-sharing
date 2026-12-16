@@ -450,7 +450,7 @@ function chartControls(onchange, opts = {}) {
   const c = S.chart;
   const set = (k) => (v) => { c[k] = v; saveHash(); onchange(); };
   const xs = h("select", { "aria-label": "x axis" },
-    ...[["load", "Load of the plotted role"], ["load@A", "Load of model A"], ["load@B", "Load of model B"], ["load_frac", "Load as a fraction of solo capacity"], ["rate", "Request rate of the plotted role (req/s)"], ["m:tot_rate", "Offered rate, all models together (req/s)"], ["level", "Level number (run order)"]]
+    ...[["load", "Load of the plotted role"], ["load@A", "Load of model A"], ["load@B", "Load of model B"], ["load_frac", "Load as a fraction of solo capacity"], ["rate", "Request rate of the plotted role (req/s)"], ["rate@A", "Request rate of model A (req/s)"], ["rate@B", "Request rate of model B (req/s)"], ["m:tot_rate", "Offered rate, all models together (req/s)"], ["level", "Level number (run order)"]]
       .map(([k, t]) => h("option", { value: k, selected: c.x === k }, t)),
     ...[...new Set(D.meta.metrics.map((m) => m.group))].map((g) => h("optgroup", { label: `Measured: ${g}` },
       ...D.meta.metrics.filter((m) => m.group === g).map((m) => h("option", { value: `m:${m.key}`, selected: c.x === `m:${m.key}` }, metricLabel(m.key))))),
@@ -534,6 +534,10 @@ function chartPoints(res, cfg, facetFn) {
           const n = Number(lx.load_value);
           xv = lx.load_value !== undefined && lx.load_value !== "" && Number.isFinite(n) ? n : lx.load;
           loadKinds.add(lx.level_spec ? lx.level_spec.split(":")[0] : "-");
+        } else if (cfg.x.startsWith("rate@")) {
+          const rate = L.d[cfg.x.slice(5)]?.rate;
+          if (rate == null || rate === "" || !Number.isFinite(Number(rate))) continue;
+          xv = Number(rate);
         } else if (cfg.x === "load_frac" || cfg.x === "rate") {
           const n = Number(x[cfg.x]);
           if (x[cfg.x] === undefined || x[cfg.x] === "" || !Number.isFinite(n)) continue;
@@ -563,10 +567,11 @@ function xTitle(cfg, loadKinds) {
       rps: "requests per second", plateau: "closed-loop users", idle: "idle" };
     const ks = [...loadKinds].map((k) => words[k] || k);
     const who = cfg.x.startsWith("load@") ? `model ${cfg.x.slice(5)}` : cfg.role === "both" ? "each role" : `model ${cfg.role}`;
-    return `Load of ${who} (${ks.join("; ") || "-"})`;
+    return ks.length > 1 ? `Load of ${who} (mixed units)` : `Load of ${who} (${ks[0] || "-"})`;
   }
   if (cfg.x === "load_frac") return "Load (fraction of solo capacity)";
   if (cfg.x === "rate") return "Request rate (req/s)";
+  if (cfg.x.startsWith("rate@")) return "Model " + cfg.x.slice(5) + " rate (req/s)";
   if (cfg.x === "level") return "Level number (order run)";
   if (cfg.x.startsWith("m:")) return metricLabel(cfg.x.slice(2));
   return NICE[cfg.x.slice(2)] || cfg.x.slice(2);
@@ -825,6 +830,7 @@ function renderRun(main) {
     card.append(sec);
     sec.append(h("h3", {}, `${S.run.run_id} · ${S.run.node} · scenario ${sid}`), h("p", {}, label(s, roleOf)));
     sec.append(h("p", { class: "small" }, s.description || ""));
+    sec.append(h("p", { class: "small" }, h("a", { href: `dataset.html?scenario=${encodeURIComponent(sid)}#raw-archives` }, "Find raw archive files")));
     sec.append(h("p", { class: "small" }, sx ? "Roles follow the current filter." : "This scenario is not in the current filter; roles are the tenant letters."));
     const tt = h("table", {}, h("thead", {}, h("tr", {}, ...["Role", "Tenant", "Model", "Engine", "Memory share", "Cap", "Arrivals or trace", "Request shape", "Planned load"].map((x) => h("th", {}, x)))));
     const tb = h("tbody");
@@ -1222,6 +1228,12 @@ function readHash() {
   const m = /^#([a-z]+)(?:&state=(.*))?$/.exec(location.hash);
   if (!m) return;
   if (VIEWS[m[1]]) S.view = m[1];
+  if (m[1] === "chart" && !m[2]) {
+    S.spec = { scenario_id: ["H100-2140", "H100-2142", "A100-3460", "A100-3462"],
+      tenants: [{ planned_role: ["rising"] }, { planned_role: ["fixed"] }] };
+    S.chart = { ...CHART_DEFAULT, x: "rate@A", role: "B" };
+    S.origin = "C1 · Granite 4.2 8B, fixed tenant B beside changing tenant A";
+  }
   if (!m[2]) return;
   try {
     const st = JSON.parse(decodeURIComponent(m[2]));

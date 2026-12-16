@@ -12,7 +12,9 @@ The catalog covers a finite experimental campaign on A100 and H100 GPUs. Differe
 | Scenarios | 3,493 | 2,151 |
 | Diagnostic rows | 1,110 | 393 |
 
-The checkout includes derived tables and [56 original request logs](../data/sample/index.csv) from four runs. The [raw source inventory](../data/raw-sources.csv) identifies the wider collection. The complete bundles and telemetry time series are pending review for separate distribution. Session call records cover a subset of workloads. Timing per generated token and counts of cached prompt tokens were unavailable for the released metrics. TPOT describes the average post-first-token pace within a request. It cannot reveal individual inter-token stalls.
+The checkout includes derived tables and [56 original request logs](../data/sample/index.csv) from four runs. The [raw download guide](raw-download.md) covers the release archives for the wider collection of request and event logs, NVML and DCGM GPU telemetry, and host time series. Consult the [member index](../data/members.csv.gz) for file-level coverage. Empty files, engine logs, administrative logs, and whole campaign bundles are outside the release scope. The [raw source inventory](../data/raw-sources.csv) records the original containers and unfinished work files.
+
+Session call records cover a subset of workloads. Timing per generated token and counts of cached prompt tokens were unavailable for the released metrics. TPOT describes the average post-first-token pace within a request. It cannot reveal individual inter-token stalls.
 
 Time-window cuts, cuts caused by a neighbour, and client timeouts can leave only lower bounds on tail latency. An apparently low latency percentile alongside high error or cut counts can reflect a different set of eligible observations. Read latency alongside outcomes, service-level shares, and `_lb` flags.
 

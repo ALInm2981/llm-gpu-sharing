@@ -22,10 +22,10 @@ a:hover { text-decoration: underline; }
 .chip { width: 19px; height: 19px; border-radius: 4px; transform: rotate(12deg); border: 2px solid #b5cdff; box-shadow: inset 0 0 0 3px var(--navy), inset 0 0 0 12px #b5cdff; }
 nav { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
 nav a { color: #dbe6ff; font-size: .92rem; }
-.intro { padding: clamp(2.5rem, 7vw, 5.8rem) 0 2.7rem; }
+.intro { padding: clamp(2rem, 4vw, 3.75rem) 0 2rem; }
 .label { font-weight: 760; color: var(--blue); text-transform: uppercase; letter-spacing: .13em; font-size: .73rem; }
 h1, h2 { color: var(--navy); line-height: 1.06; margin: .65rem 0; letter-spacing: -.045em; }
-h1 { font-size: clamp(2.65rem, 7vw, 5.35rem); max-width: 900px; }
+h1 { font-size: clamp(2rem, 6vw, 4.7rem); max-width: 900px; }
 h2 { font-size: clamp(1.65rem, 3.2vw, 2.5rem); }
 p { color: var(--muted); line-height: 1.6; margin: .8rem 0; }
 .intro p { max-width: 54ch; font-size: clamp(1rem, 2vw, 1.21rem); }
@@ -69,6 +69,12 @@ th, td { border-bottom: 1px solid var(--line); }
 .next a > span { color: var(--muted); font-size: .88rem; }
 footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1.25rem 0; font-size: .84rem; }
 @media (max-width: 580px) {
+  h1 { font-size: 9.2vw; }
+  nav { gap: .5rem .85rem; }
+  nav a { font-size: .84rem; }
+  .stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .stats dt { font-size: 5.8vw; }
+  .stats dd { overflow-wrap: anywhere; }
   .wrap { width: calc(100% - 1.6rem); }
   .masthead-inner { align-items: flex-start; flex-direction: column; padding-block: .9rem; gap: .65rem; }
   .stats div { padding: .8rem .5rem; }

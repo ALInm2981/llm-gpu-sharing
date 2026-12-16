@@ -230,3 +230,24 @@ body.present.showfilters .layout:not(.nofilter) .filters { display: block; }
 body.present .chart { min-height: 560px; }
 body.present .tquote { font-size: 1.12rem; }
 body.present .tnav { font-size: .95rem; }
+
+.top { background: #122044; color: white; padding: 14px 20px; flex-wrap: wrap; }
+.top .sub { color: #dbe6ff; }
+.top .topbtns button { color: #fff; background: #1e335f; border-color: #435985; }
+.top .topbtns button:hover { background: #32518c; }
+.tabs { background: var(--surface); }
+.tabs a { padding-block: 12px; }
+.tabs a.on { color: var(--accent-ink); }
+.filters, .card { border-radius: 12px; }
+.card { padding: clamp(14px, 1.4vw, 24px); }
+.card h2 { letter-spacing: -.025em; }
+.status { font-size: .82rem; padding-block: 10px; }
+.counts, .controls { font-variant-numeric: tabular-nums; }
+:root[data-theme="light"] { --page: #f1f4fb; --ink: #17254a; --surface: #fff; --ink-2: #495977; --accent: #2256d2; --accent-ink: #224dc5; }
+:root[data-theme="dark"] { --page: #0a1428; --surface: #111f38; --raised: #162743; --ink: #f3f7ff; --ink-2: #c2cfe4; --grid: #283b5a; --axis: #597294; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --page: #f1f4fb; --ink: #17254a; --surface: #fff; --ink-2: #495977; --accent: #2256d2; --accent-ink: #224dc5; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #0a1428; --surface: #111f38; --raised: #162743; --ink: #f3f7ff; --ink-2: #c2cfe4; --grid: #283b5a; --axis: #597294; }
+}

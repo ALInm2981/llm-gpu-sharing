@@ -3,6 +3,11 @@
   "algorithm": "SHA-256",
   "files": [
     {
+      "path": "data/archives.csv",
+      "bytes": 3809,
+      "sha256": "77381328976853d60c6413c511dc79242d4b58bd5464766f527d55c660044dea"
+    },
+    {
       "path": "data/catalog/checks_A100.csv",
       "bytes": 305409,
       "sha256": "07c530b4c2969140b506e5f26fe9c46ca198f6656e756331563609b61db8bbdd"
@@ -41,6 +46,11 @@
       "path": "data/catalog/tenants_H100.csv",
       "bytes": 4742270,
       "sha256": "adf69944a43aab56d906b25e4317b1ae25f579d16f70a8c210fb66198d8d8d82"
+    },
+    {
+      "path": "data/members.csv.gz",
+      "bytes": 2118620,
+      "sha256": "53fdcf2fa43c8795777ca776e28484c3c15aa674859704fff265c44f1a3d5393"
     },
     {
       "path": "data/metrics/calls_A100.csv.gz",

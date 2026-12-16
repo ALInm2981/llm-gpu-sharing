@@ -1,6 +1,6 @@
 ﻿# Data dictionary
 
-Each table has an `_A100` and an `_H100` version. Keep the GPU suffix as part of the key when combining tables. Blank cells denote absent or inapplicable values. Preserve zero counts and zero flags. Ordered tenant tuples are generally pipe-delimited, in tenant letter order. Lists of runs and levels generally use semicolons. Parse the files with a CSV reader before interpreting compound fields.
+Each catalogue and metrics table has an `_A100` and an `_H100` version. Keep the GPU suffix as part of the key when combining tables. Blank cells denote absent or inapplicable values. Preserve zero counts and zero flags. Ordered tenant tuples are generally pipe-delimited, in tenant letter order. Lists of runs and levels generally use semicolons. Parse the files with a CSV reader before interpreting compound fields.
 
 | File | Row grain and join |
 | --- | --- |
@@ -70,6 +70,10 @@ Each table has an `_A100` and an `_H100` version. Keep the GPU suffix as part of
 
 `explorer/data/selections.json` contains curated explorer selections. The CSVs provide the configuration and measurement records behind the selections.
 
-`data/raw-sources.csv` lists one file per row. The GPU and attempt ID link it to the run catalogue. Each bundled attempt has a single archive. Each unfinished work attempt can have multiple files. Use the original relative path, byte count and SHA-256 digest to identify an exact copy.
+[The original source inventory](../data/raw-sources.csv) lists one original campaign container or unfinished work file per row. The GPU and attempt ID link it to the run catalogue. Each bundled attempt has a single archive. Each unfinished work attempt can have multiple files. Use the original relative path, byte count and SHA-256 digest to identify an exact copy.
+
+[The release archive manifest](../data/archives.csv) lists one downloadable tar part per row. `asset` is the release asset filename, `bytes` is its size and `sha256` is its checksum.
+
+[The release member index](../data/members.csv.gz) lists one raw file per row. `asset` joins to the archive manifest. `gpu`, `scenario_id`, `run_id` and `attempt_id` identify the recorded attempt. `member` is the path inside the release archive and the relative path used on extraction. `bytes` and `sha256` describe the member's stored bytes, including the gzip wrapper where present. `source_file` records the original campaign source path. The release preserves file contents and recorded timings. See the [raw download guide](raw-download.md).
 
 `data/sample/index.csv` links a request file in this checkout to its original archive member, scenario, attempt and record count. The compressed bytes match the member's SHA-256 digest. In each JSON line, `sched_ns`, `t_start_ns`, `t_send_ns`, `t_first_ns` and `t_end_ns` are timestamps in nanoseconds. Subtract the relevant timestamps to obtain durations. A missing first-token event can be recorded as zero. `in_tok`, `out_tok` and `n_chunks` are counts. `status` is the recorded response status and `err` indicates whether a request was interrupted. A request with HTTP 200 can still be cut short.

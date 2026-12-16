@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download data | LLM GPU Sharing</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/archive.css">
+  <script src="archive-index.js" defer></script>
+  <script src="js/archive.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -23,6 +27,36 @@
       <div class="actions">
         <a class="button primary" href="example.csv" download>Download chart CSV</a>
         <a class="button secondary" href="../data/manifest.json" download>SHA-256 manifest</a>
+      </div>
+    </section>
+    <section class="example archive" id="raw-archives" aria-labelledby="archive-title">
+      <h2 id="archive-title">Find raw files by scenario</h2>
+      <p>Look up release parts containing original request logs or GPU telemetry. Each part can contain files from several scenarios.</p>
+      <form id="archive-form" class="archive-form" role="search" aria-label="Raw archive lookup" hidden>
+        <label for="archive-scenario">Scenario ID</label>
+        <input id="archive-scenario" name="scenario" type="search" list="archive-scenarios"
+               placeholder="H100-2140" autocomplete="off" spellcheck="false" required>
+        <datalist id="archive-scenarios"></datalist>
+        <button class="button primary" type="submit">Find archive parts</button>
+      </form>
+      <p id="archive-status" role="status"></p>
+      <div class="archive-results" id="archive-results" hidden>
+        <div class="archive-parts">
+          <h3>Release parts</h3>
+          <p>Sign in to GitHub with repository access to download these files.</p>
+          <ul id="archive-parts"></ul>
+        </div>
+        <div class="archive-cli">
+          <h3>Command line</h3>
+          <p>From the repository root, list the parts or sign in with <code>gh auth login</code> and download and extract files for this scenario.</p>
+          <pre><code id="archive-list-command"></code></pre>
+          <pre><code id="archive-extract-command"></code></pre>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript for scenario lookup or follow the raw download guide.</p></noscript>
+      <div class="actions">
+        <a class="button secondary" href="https://github.com/ALInm2981/llm-gpu-sharing/releases/tag/v1.0.0">Open GitHub release</a>
+        <a class="button secondary" href="../docs/raw-download.md">Raw download guide</a>
       </div>
     </section>
     <section class="example">
@@ -46,7 +80,7 @@
       <p><a href="../data/models.tsv" download>Model metadata</a> · <a href="data/selections.json" download>53 research selections</a> · <a href="../data/README.md">How to join the files</a></p>
     </section>
     <section class="example">
-      <h2>Original request logs</h2>
+      <h2>Sample request logs</h2>
       <p>These 56 gzip files contain the original timings and outcomes for 28,938 requests. Tenant A changes load. Tenant B stays at a fixed rate. The lowest neighbour rate is level 7.</p>
       <details>
         <summary>H100-2140 · MPS</summary>
@@ -69,8 +103,7 @@
         <p>Tenant B &nbsp; <a download href="../data/sample/A100-3462/req_B_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/A100-3462/req_B_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/A100-3462/req_B_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/A100-3462/req_B_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/A100-3462/req_B_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/A100-3462/req_B_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/A100-3462/req_B_7.jsonl.gz">Level 7</a></p>
       </details>
       <p><a href="../data/sample/index.csv" download>Download the sample index</a> or use <code>python examples/reproduce.py</code> in the repository to check every point.</p>
-      <h3>Full campaign</h3>
-      <p>The <a href="../data/raw-sources.csv" download>raw source inventory</a> lists the files behind 6,205 attempts. The wider raw archive is pending review for distribution.</p>
+      <p>The <a href="../data/raw-sources.csv" download>raw source inventory</a> lists the files behind 6,205 attempts.</p>
     </section>
   </main>
   <footer><div class="wrap">Ali Nejadmalayeri · University of Melbourne · <a href="../CITATION.cff">Citation</a></div></footer>
