@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Sharing Data Workbench</title>
+<meta name="description" content="Browse, filter and chart the measured multi-tenant LLM inference runs (H100 and A100, time-slicing and MPS).">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/app.css?v=4">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.34.0/plotly.min.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>GPU sharing workbench</h1>
+    <p class="sub">Multi-tenant LLM inference on H100 and A100 GPUs at the University of Melbourne's Spartan HPC.</p>
+  </div>
+  <div class="topbtns">
+    <button id="copylink" class="ghost" type="button" title="Copy a link that reopens exactly this view">Copy link</button>
+    <button id="present" class="ghost" type="button" title="Larger text, no filter panel (key P)">Present</button>
+    <button id="theme" class="ghost" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Screens">
+  <a href="index.html">Overview</a>
+  <a href="dataset.html">Download data</a>
+  <a href="#start" data-view="start">Start</a>
+  <a href="#thesis" data-view="thesis">Thesis findings</a>
+  <a href="#chart" data-view="chart">Chart builder</a>
+  <a href="#pivot" data-view="pivot">Group and table</a>
+  <a href="#compare" data-view="compare">Compare</a>
+  <a href="#results" data-view="results">Runs</a>
+  <a href="#questions" data-view="questions">Selections</a>
+  <a href="#run" data-view="run">Run detail</a>
+  <a href="#export" data-view="export">Export</a>
+  <a href="#about" data-view="about">About and checks</a>
+</nav>
+<div id="status" class="status" role="status">Loading data…</div>
+<div class="layout">
+  <aside id="filters" class="filters" aria-label="Filter"></aside>
+  <main id="main" class="main"></main>
+</div>
+<noscript>This workbench requires JavaScript.</noscript>
+<script>
+if (location.protocol === "file:") {
+  document.getElementById("status").textContent = "Serve the repository with python -m http.server 8765, then open /explorer/workbench.html.";
+}
+</script>
+<script type="module" src="js/app.js?v=4"></script>
+</body>
+</html>

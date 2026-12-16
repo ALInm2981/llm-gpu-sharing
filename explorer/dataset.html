@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download data | LLM GPU Sharing</title>
+  <link rel="stylesheet" href="css/overview.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="index.html"><span class="chip" aria-hidden="true"></span> LLM GPU Sharing</a>
+      <nav aria-label="Research tools">
+        <a href="index.html">Overview</a><a href="../docs/data-dictionary.md">Data dictionary</a><a href="../docs/methodology.md">Methods</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div class="label">Research dataset · October 2026</div>
+      <h1>Download the data</h1>
+      <p>Start with a matched pair of runs or choose individual tables from the University of Melbourne's Spartan experiments.</p>
+      <div class="actions">
+        <a class="button primary" href="example.csv" download>Download chart CSV</a>
+        <a class="button secondary" href="../data/manifest.json" download>SHA-256 manifest</a>
+      </div>
+    </section>
+    <section class="example">
+      <h2>Analysis tables</h2>
+      <p>To compare latency, join tenant levels to measured performance by attempt ID, level and tenant within one GPU type.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Table</th><th scope="col">H100</th><th scope="col">A100</th><th scope="col">Contents</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Configurations</th><td><a download aria-label="Configurations for H100" href="../data/catalog/scenarios_H100.csv">H100 ↓</a></td><td><a download aria-label="Configurations for A100" href="../data/catalog/scenarios_A100.csv">A100 ↓</a></td><td>Model pairs, engine versions and sharing modes</td></tr>
+            <tr><th scope="row">Runs and attempts</th><td><a download aria-label="Runs and attempts for H100" href="../data/catalog/runs_H100.csv">H100 ↓</a></td><td><a download aria-label="Runs and attempts for A100" href="../data/catalog/runs_A100.csv">A100 ↓</a></td><td>Status, retries and provenance</td></tr>
+            <tr><th scope="row">Tenant levels</th><td><a download aria-label="Tenant levels for H100" href="../data/catalog/tenants_H100.csv">H100 ↓</a></td><td><a download aria-label="Tenant levels for A100" href="../data/catalog/tenants_A100.csv">A100 ↓</a></td><td>Load, request shape and outcomes</td></tr>
+            <tr><th scope="row">Measured performance</th><td><a download aria-label="Measured performance for H100" href="../data/metrics/levels_H100.csv">H100 ↓</a></td><td><a download aria-label="Measured performance for A100" href="../data/metrics/levels_A100.csv">A100 ↓</a></td><td>Latency, throughput and service limits</td></tr>
+            <tr><th scope="row">GPU telemetry</th><td><a download aria-label="GPU telemetry for H100" href="../data/metrics/gpu_H100.csv">H100 ↓</a></td><td><a download aria-label="GPU telemetry for A100" href="../data/metrics/gpu_A100.csv">A100 ↓</a></td><td>Energy, power, memory and activity per level</td></tr>
+            <tr><th scope="row">Session calls</th><td><a download aria-label="Session calls for H100" href="../data/metrics/calls_H100.csv.gz">H100 ↓</a></td><td><a download aria-label="Session calls for A100" href="../data/metrics/calls_A100.csv.gz">A100 ↓</a></td><td>Individual calls, turns and timings · CSV.gz</td></tr>
+            <tr><th scope="row">Control events</th><td><a download aria-label="Control events for H100" href="../data/metrics/hooks_H100.csv">H100 ↓</a></td><td><a download aria-label="Control events for A100" href="../data/metrics/hooks_A100.csv">A100 ↓</a></td><td>Hook outcomes and durations</td></tr>
+            <tr><th scope="row">Diagnostics</th><td><a download aria-label="Diagnostics for H100" href="../data/catalog/checks_H100.csv">H100 ↓</a></td><td><a download aria-label="Diagnostics for A100" href="../data/catalog/checks_A100.csv">A100 ↓</a></td><td>Recorded inconsistencies and warnings</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="../data/models.tsv" download>Model metadata</a> · <a href="data/selections.json" download>53 research selections</a> · <a href="../data/README.md">How to join the files</a></p>
+    </section>
+    <section class="example">
+      <h2>Original request logs</h2>
+      <p>These 56 gzip files contain the original timings and outcomes for 28,938 requests. Tenant A changes load. Tenant B stays at a fixed rate. The lowest neighbour rate is level 7.</p>
+      <details>
+        <summary>H100-2140 · MPS</summary>
+        <p>Tenant A &nbsp; <a download href="../data/sample/H100-2140/req_A_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/H100-2140/req_A_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/H100-2140/req_A_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/H100-2140/req_A_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/H100-2140/req_A_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/H100-2140/req_A_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/H100-2140/req_A_7.jsonl.gz">Level 7</a></p>
+        <p>Tenant B &nbsp; <a download href="../data/sample/H100-2140/req_B_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/H100-2140/req_B_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/H100-2140/req_B_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/H100-2140/req_B_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/H100-2140/req_B_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/H100-2140/req_B_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/H100-2140/req_B_7.jsonl.gz">Level 7</a></p>
+      </details>
+      <details>
+        <summary>H100-2142 · time-slicing</summary>
+        <p>Tenant A &nbsp; <a download href="../data/sample/H100-2142/req_A_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/H100-2142/req_A_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/H100-2142/req_A_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/H100-2142/req_A_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/H100-2142/req_A_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/H100-2142/req_A_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/H100-2142/req_A_7.jsonl.gz">Level 7</a></p>
+        <p>Tenant B &nbsp; <a download href="../data/sample/H100-2142/req_B_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/H100-2142/req_B_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/H100-2142/req_B_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/H100-2142/req_B_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/H100-2142/req_B_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/H100-2142/req_B_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/H100-2142/req_B_7.jsonl.gz">Level 7</a></p>
+      </details>
+      <details>
+        <summary>A100-3460 · MPS</summary>
+        <p>Tenant A &nbsp; <a download href="../data/sample/A100-3460/req_A_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/A100-3460/req_A_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/A100-3460/req_A_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/A100-3460/req_A_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/A100-3460/req_A_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/A100-3460/req_A_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/A100-3460/req_A_7.jsonl.gz">Level 7</a></p>
+        <p>Tenant B &nbsp; <a download href="../data/sample/A100-3460/req_B_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/A100-3460/req_B_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/A100-3460/req_B_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/A100-3460/req_B_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/A100-3460/req_B_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/A100-3460/req_B_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/A100-3460/req_B_7.jsonl.gz">Level 7</a></p>
+      </details>
+      <details>
+        <summary>A100-3462 · time-slicing</summary>
+        <p>Tenant A &nbsp; <a download href="../data/sample/A100-3462/req_A_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/A100-3462/req_A_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/A100-3462/req_A_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/A100-3462/req_A_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/A100-3462/req_A_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/A100-3462/req_A_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/A100-3462/req_A_7.jsonl.gz">Level 7</a></p>
+        <p>Tenant B &nbsp; <a download href="../data/sample/A100-3462/req_B_1.jsonl.gz">Level 1</a> · <a download href="../data/sample/A100-3462/req_B_2.jsonl.gz">Level 2</a> · <a download href="../data/sample/A100-3462/req_B_3.jsonl.gz">Level 3</a> · <a download href="../data/sample/A100-3462/req_B_4.jsonl.gz">Level 4</a> · <a download href="../data/sample/A100-3462/req_B_5.jsonl.gz">Level 5</a> · <a download href="../data/sample/A100-3462/req_B_6.jsonl.gz">Level 6</a> · <a download href="../data/sample/A100-3462/req_B_7.jsonl.gz">Level 7</a></p>
+      </details>
+      <p><a href="../data/sample/index.csv" download>Download the sample index</a> or use <code>python examples/reproduce.py</code> in the repository to check every point.</p>
+      <h3>Full campaign</h3>
+      <p>The <a href="../data/raw-sources.csv" download>raw source inventory</a> lists the files behind 6,205 attempts. The wider raw archive is pending review for distribution.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Ali Nejadmalayeri · University of Melbourne · <a href="../CITATION.cff">Citation</a></div></footer>
+</body>
+</html>

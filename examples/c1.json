@@ -1,0 +1,9 @@
+{
+  "node": ["H100"],
+  "scenario_id": ["H100-2140", "H100-2142"],
+  "attempts": "newest_ok",
+  "tenants": [
+    {"model_id": ["D-M"], "planned_role": ["rising"]},
+    {"model_id": ["D-M"], "planned_role": ["fixed"]}
+  ]
+}

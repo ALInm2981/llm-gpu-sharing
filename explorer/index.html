@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM GPU Sharing | Research Explorer</title>
+  <meta name="description" content="Explore measured multi-tenant LLM inference on NVIDIA H100 and A100 GPUs at the University of Melbourne.">
+  <link rel="stylesheet" href="css/overview.css">
+  <script defer src="example.js"></script>
+  <script defer src="js/overview.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="index.html"><span class="chip" aria-hidden="true"></span> LLM GPU Sharing</a>
+      <nav aria-label="Research tools">
+        <a href="workbench.html#thesis">Findings</a>
+        <a href="workbench.html#results">Runs</a>
+        <a href="dataset.html">Download data</a>
+        <a href="https://github.com/ALInm2981/llm-gpu-sharing">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div class="label">Multi-tenant inference research</div>
+      <h1>What happens when<br>LLMs share a GPU?</h1>
+      <p>Explore measured latency, throughput, energy and GPU activity across NVIDIA H100 and A100 experiments run on the University of Melbourne&rsquo;s Spartan HPC.</p>
+      <div class="actions">
+        <a class="button primary" href="workbench.html#chart">Open chart builder <span aria-hidden="true">&rarr;</span></a>
+        <a class="button secondary" href="workbench.html#results">Browse runs</a>
+      </div>
+    </section>
+
+    <aside id="local-help" tabindex="-1" hidden class="example">
+      <strong>The overview works offline. The full workbench needs a local server.</strong>
+      <p>From the repository root run <code>python -m http.server 8765 --bind 127.0.0.1</code>, then
+      <a href="http://127.0.0.1:8765/explorer/workbench.html">open the workbench</a>.</p>
+    </aside>
+    <dl class="stats" aria-label="Dataset coverage">
+      <div><dt>5,644</dt><dd>GPU-specific scenarios</dd></div>
+      <div><dt>16</dt><dd>Observed model IDs <small>24 model metadata entries</small></dd></div>
+      <div><dt>22,011</dt><dd>Tenant-level metric records <small>Primary metrics table</small></dd></div>
+    </dl>
+
+    <section class="example" aria-labelledby="example-title">
+      <div class="example-header">
+        <div>
+          <div class="label">Thesis finding C1</div>
+          <h2>How neighbour load affects first-token latency</h2>
+          <p>Two Granite 4.2 8B tenants share a GPU under vLLM. The chart varies the neighbour&rsquo;s offered rate while holding the measured tenant&rsquo;s offered rate fixed within each GPU.</p>
+        </div>
+        <label class="gpu-picker">GPU <select id="gpu"><option>H100</option><option>A100</option></select></label>
+      </div>
+      <div class="plot">
+        <div class="plot-title">Time to first token, p90 (ms)</div>
+        <div class="legend"><span class="mps">MPS</span><span class="slicing">Time-slicing</span><span class="bound">Lower bound (&ge;)</span></div>
+        <canvas id="chart" role="img" aria-label="P90 time to first token against neighbour offered rate. Exact values are available in the data table."></canvas>
+        <div class="x-label">Neighbour offered rate (requests/s)</div>
+      </div>
+      <div class="below">
+        <p id="spotlight" aria-live="polite"><strong>H100 at the lowest neighbour rate.</strong> Level 7 measured 93.32 ms under MPS and 154.61 ms under time-slicing.</p>
+        <a class="button secondary" href="example.csv" download>Download example CSV</a>
+      </div>
+      <details>
+        <summary>View chart data</summary>
+        <div class="table-scroll">
+          <table>
+            <caption id="table-caption"></caption>
+            <thead><tr><th scope="col">Level</th><th scope="col">Sharing mode</th><th scope="col">Tenant rate (req/s)</th><th scope="col">Neighbour rate (req/s)</th><th scope="col">TTFT p90 (ms)</th><th scope="col">Finished / sent</th><th scope="col">Scenario</th></tr></thead>
+            <tbody id="points"></tbody>
+          </table>
+        </div>
+      </details>
+      <noscript><p>Enable JavaScript to display the chart or use the example CSV.</p></noscript>
+    </section>
+
+    <section class="next" aria-label="Explore the research">
+      <a href="workbench.html#thesis"><strong>Read the thesis findings <span aria-hidden="true">&rarr;</span></strong><span>See the figures and open their underlying selections.</span></a>
+      <a href="workbench.html#pivot"><strong>Build a grouped table <span aria-hidden="true">&rarr;</span></strong><span>Summarise measured values and export a CSV.</span></a>
+    </section>
+  </main>
+  <footer><div class="wrap">Ali Nejadmalayeri · University of Melbourne · Spartan HPC · <a href="https://github.com/ALInm2981/llm-gpu-sharing/blob/main/CITATION.cff">Cite this research</a></div></footer>
+</body>
+</html>

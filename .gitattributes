@@ -1,0 +1,6 @@
+* text=auto eol=lf
+data/** -text
+explorer/data/** -text
+*.png binary
+*.gz binary
+*.tar binary
