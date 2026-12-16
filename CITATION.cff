@@ -3,7 +3,7 @@ message: "Please cite this dataset and record the repository revision used in yo
 title: "Empirical Evaluation of Multi-Tenant LLM Inference under GPU Sharing"
 type: dataset
 repository-code: "https://github.com/ALInm2981/llm-gpu-sharing"
-url: "https://alinm2981.github.io/llm-gpu-sharing/explorer/"
+url: "https://github.com/ALInm2981/llm-gpu-sharing"
 authors:
   - family-names: Nejadmalayeri
     given-names: Ali

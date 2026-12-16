@@ -2,7 +2,7 @@
 
 **How much does a second language model change the latency, throughput and energy use of the first?** Explore 5,644 configurations measured on NVIDIA H100 and A100 GPUs. Compare time-slicing and NVIDIA Multi-Process Service (MPS), inspect the individual runs, or test your own hypothesis with the data.
 
-[**Explore the data online**](https://alinm2981.github.io/llm-gpu-sharing/explorer/) · [Download tables](https://alinm2981.github.io/llm-gpu-sharing/explorer/dataset.html) · [Data guide](data/README.md) · [Methods](docs/methodology.md) · [Data dictionary](docs/data-dictionary.md) · [Limitations](docs/limitations.md)
+[**Open the explorer**](#explore-with-a-browser) · [Download tables](data/README.md) · [Methods](docs/methodology.md) · [Data dictionary](docs/data-dictionary.md) · [Limitations](docs/limitations.md)
 
 ![The fixed tenant's p90 first-token delay at seven neighbour rates on H100 and A100 GPUs. Open markers are lower bounds.](docs/c1.svg)
 
