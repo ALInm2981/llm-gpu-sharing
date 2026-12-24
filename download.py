@@ -15,9 +15,15 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "ALInm2981/llm-gpu-sharing"
-TAG = "v1.0.0"
-RELEASE = f"https://github.com/{REPOSITORY}/releases/download/{TAG}"
+RELEASES = f"https://github.com/{REPOSITORY}/releases/download"
 CHUNK_SIZE = 1024 * 1024
+KINDS = ("requests", "telemetry", "metrics", "logs", "records", "campaign")
+
+
+def release_tag(asset):
+    """Return the release that holds an archive."""
+    added = re.match(r"campaign-|(?:A100|H100)-(?:metrics|logs|records)-", asset)
+    return "v1.1.0" if added else "v1.0.0"
 
 
 def safe_parts(name):
@@ -43,7 +49,7 @@ def expected_file(row):
     return size, digest
 
 
-def select(data, scenario=None, gpu=None):
+def select(data, scenario=None, gpu=None, kinds=None):
     with (data / "archives.csv").open(encoding="utf-8", newline="") as stream:
         archives = {}
         for row in csv.DictReader(stream):
@@ -60,7 +66,9 @@ def select(data, scenario=None, gpu=None):
         for row in csv.DictReader(stream):
             if scenario is not None and row["scenario_id"] != scenario:
                 continue
-            if gpu is not None and row["gpu"] != gpu:
+            if gpu is not None and row["gpu"] not in (gpu, "both"):
+                continue
+            if kinds and row["kind"] not in kinds:
                 continue
             asset, member = row["asset"], row["member"]
             if archives.get(asset.lower(), (None,))[0] != asset:
@@ -140,7 +148,7 @@ def save_verified(stream, path, expected):
 
 @contextmanager
 def gh_stream(asset):
-    command = ["gh", "release", "download", TAG, "-R", REPOSITORY,
+    command = ["gh", "release", "download", release_tag(asset), "-R", REPOSITORY,
                "-p", asset, "--output", "-"]
     with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
         class CheckedStream:
@@ -160,7 +168,8 @@ def gh_stream(asset):
 def fetch(asset, expected, directory, opener=urlopen, use_gh=False):
     path = target_path(directory, asset)
     if not reuse(path, expected):
-        request = gh_stream(asset) if use_gh else opener(f"{RELEASE}/{asset}", timeout=60)
+        request = gh_stream(asset) if use_gh else opener(
+            f"{RELEASES}/{release_tag(asset)}/{asset}", timeout=60)
         with request as stream:
             save_verified(stream, path, expected)
     return path
@@ -193,18 +202,20 @@ def main(argv=None):
     scope.add_argument("--all", action="store_true", help="select all archived members")
     scope.add_argument("--gpu", choices=("A100", "H100"), help="select one GPU type")
     scope.add_argument("--scenario", help="select an exact scenario ID")
+    parser.add_argument("--kind", action="append", choices=KINDS,
+                        help="limit the selection to one kind of file (repeatable, default: every kind)")
     parser.add_argument("--list", action="store_true", help="print matching assets without downloading")
     parser.add_argument("--extract", action="store_true", help="write matching raw files under --output-dir")
     parser.add_argument("--gh", action="store_true", help="use the authenticated GitHub CLI")
     parser.add_argument("--download-dir", type=Path, default=Path("downloads"))
     parser.add_argument("--output-dir", type=Path, default=Path("raw"))
     args = parser.parse_args(argv)
-    if not (args.list or args.all or args.gpu or args.scenario):
-        parser.error("choose --all, --gpu, --scenario, or --list")
+    if not (args.list or args.all or args.gpu or args.scenario or args.kind):
+        parser.error("choose --all, --gpu, --scenario, --kind, or --list")
     if args.list and args.extract:
         parser.error("--list cannot be combined with --extract")
     try:
-        parts = select(ROOT / "data", args.scenario, args.gpu)
+        parts = select(ROOT / "data", args.scenario, args.gpu, args.kind)
         if not parts:
             raise ValueError("No raw archive members match the selection")
         for asset, expected, members in parts:

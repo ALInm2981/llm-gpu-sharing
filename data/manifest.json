@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "data/archives.csv",
-      "bytes": 3809,
-      "sha256": "77381328976853d60c6413c511dc79242d4b58bd5464766f527d55c660044dea"
+      "bytes": 5618,
+      "sha256": "d66c5e537f2b982266a30c097d6be776e5743a93ce3c97d0f1b99e60246866b0"
     },
     {
       "path": "data/catalog/checks_A100.csv",
@@ -49,8 +49,8 @@
     },
     {
       "path": "data/members.csv.gz",
-      "bytes": 2118620,
-      "sha256": "53fdcf2fa43c8795777ca776e28484c3c15aa674859704fff265c44f1a3d5393"
+      "bytes": 5161591,
+      "sha256": "1009a9c9846ba4df6a76a55ea5a81d55d786a97a97239693028f38fd82054574"
     },
     {
       "path": "data/metrics/calls_A100.csv.gz",

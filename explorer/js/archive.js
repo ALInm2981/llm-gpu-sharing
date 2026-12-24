@@ -6,7 +6,9 @@
   const results = get("archive-results");
   const parts = get("archive-parts");
   const index = window.GPU_ARCHIVES;
-  const release = "https://github.com/ALInm2981/llm-gpu-sharing/releases/download/v1.0.0/";
+  const releases = "https://github.com/ALInm2981/llm-gpu-sharing/releases/download/";
+  const tag = (asset) =>
+    /^(?:campaign|(?:A100|H100)-(?:metrics|logs|records))-/.test(asset) ? "v1.1.0" : "v1.0.0";
 
   if (!index?.scenarios || !index?.sizes) {
     status.textContent = "The scenario lookup could not load its archive index.";
@@ -42,7 +44,7 @@
       const item = document.createElement("li");
       const link = document.createElement("a");
       const size = document.createElement("span");
-      link.href = release + encodeURIComponent(asset);
+      link.href = `${releases}${tag(asset)}/${encodeURIComponent(asset)}`;
       link.textContent = asset;
       size.textContent = `${(index.sizes[asset] / (1024 * 1024)).toLocaleString(undefined, { maximumFractionDigits: 1 })} MiB`;
       item.append(link, size);

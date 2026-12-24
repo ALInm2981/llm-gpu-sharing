@@ -55,7 +55,15 @@ The [agent guide](AGENTS.md) includes a walkthrough for AI-assisted research.
 
 ## Download raw measurements
 
-The checkout includes [56 original request logs](data/sample/index.csv) for the four walkthrough runs. The [v1.0.0 GitHub release](https://github.com/ALInm2981/llm-gpu-sharing/releases/tag/v1.0.0) groups 40,439 unchanged files into 43 tar archives (2.98 GB). The release covers 27,957,796 requests across recorded attempts, 1,939 hook events, NVML and DCGM GPU telemetry, and host time series. Check the [member index](data/members.csv.gz) for file-level coverage. There are 73 valid catalogue scenarios with no indexed raw files.
+The checkout includes [56 original request logs](data/sample/index.csv) for the four walkthrough runs. The [GitHub releases](https://github.com/ALInm2981/llm-gpu-sharing/releases) hold all the raw data: 97,958 files in 62 tar archives (7.01 GB). Check the [member index](data/members.csv.gz) for file-level coverage.
+
+| Kind | Contents | Download |
+| --- | --- | ---: |
+| `requests`, `telemetry` | 27,957,796 requests, 1,939 hook events, GPU and host samples | 2.98 GB |
+| `metrics` | Queue, cache, token and latency readings from each serving engine | 3.40 GB |
+| `logs` | Engine console logs | 478 MB |
+| `records` | Settings, timings and system state of each attempt | 135 MB |
+| `campaign` | Queues, MPS logs, campaign state and setup tests | 14 MB |
 
 Download the public release parts needed for a scenario and extract its files from the repository root.
 
@@ -63,7 +71,7 @@ Download the public release parts needed for a scenario and extract its files fr
 python download.py --scenario H100-2140 --extract
 ```
 
-Add `--gh` to use an authenticated GitHub CLI. The downloader verifies release archives and extracted members. Use `verify.py --raw-root` with the original campaign tree containing `results/`. See the [raw download guide](docs/raw-download.md) for other scopes and verification.
+Add `--kind metrics` or another kind to download less. Add `--gh` to use an authenticated GitHub CLI. The downloader verifies release archives and extracted members. Use `verify.py --raw-root` with the original campaign tree containing `results/`. The [raw data guide](docs/raw-download.md) explains each file, how to read it and what was changed or left out.
 
 ## Research and attribution
 

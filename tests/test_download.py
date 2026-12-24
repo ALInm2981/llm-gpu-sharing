@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
-from download import RELEASE, REPOSITORY, TAG, extract, fetch, safe_parts, select
+from download import RELEASES, REPOSITORY, extract, fetch, release_tag, safe_parts, select
 
 
 def expected(payload):
@@ -40,20 +40,29 @@ class DownloadTests(unittest.TestCase):
         with gzip.open(self.root / "members.csv.gz", "wt", newline="", encoding="utf8") as manifest:
             writer = csv.writer(manifest)
             writer.writerow(("asset", "gpu", "scenario_id", "run_id", "attempt_id",
-                             "member", "bytes", "sha256", "source_file"))
-            for scenario, member in (("H100-2140", self.member), ("H100-2141", self.other)):
+                             "member", "bytes", "sha256", "source_file", "kind"))
+            for scenario, member, kind in (("H100-2140", self.member, "requests"),
+                                           ("H100-2141", self.other, "telemetry")):
                 writer.writerow((self.asset, "H100", scenario, "run", "attempt",
-                                 member, *expected(self.payload), member))
+                                 member, *expected(self.payload), member, kind))
 
     def opener(self, url, timeout):
-        self.assertEqual(url, f"{RELEASE}/{self.asset}")
+        self.assertEqual(url, f"{RELEASES}/v1.0.0/{self.asset}")
         return io.BytesIO(self.contents)
+
+    def test_release_tag(self):
+        for asset in ("H100-001.tar", "A100-020.tar"):
+            self.assertEqual(release_tag(asset), "v1.0.0")
+        for asset in ("H100-metrics-001.tar", "A100-logs-001.tar", "H100-records-001.tar", "campaign-001.tar"):
+            self.assertEqual(release_tag(asset), "v1.1.0")
 
     def test_selection(self):
         item = (self.asset, expected(self.contents), {self.member: expected(self.payload)})
         self.assertEqual(select(self.root, scenario="H100-2140"), [item])
         self.assertEqual(len(select(self.root, gpu="H100")[0][2]), 2)
         self.assertEqual(select(self.root, gpu="A100"), [])
+        self.assertEqual(select(self.root, kinds=["requests"]), [item])
+        self.assertEqual(select(self.root, scenario="H100-2140", kinds=["telemetry"]), [])
         self.assertEqual(select(self.root), select(self.root, gpu="H100"))
 
     def test_offline_download_and_filtered_extraction(self):
@@ -88,7 +97,7 @@ class DownloadTests(unittest.TestCase):
             fetch(self.asset, expected(self.contents), self.downloads, use_gh=True)
         self.assertEqual(list(self.downloads.iterdir()), [])
         popen.assert_called_once_with(
-            ["gh", "release", "download", TAG, "-R", REPOSITORY,
+            ["gh", "release", "download", "v1.0.0", "-R", REPOSITORY,
              "-p", self.asset, "--output", "-"],
             stdout=-1,
         )

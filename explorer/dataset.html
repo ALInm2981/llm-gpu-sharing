@@ -25,7 +25,7 @@
   <main class="wrap">
     <section class="intro">
       <h1>Download the data</h1>
-      <p>Download configuration and metrics tables from the University of Melbourne's Spartan experiments, or look up raw request logs and telemetry for a scenario.</p>
+      <p>Download configuration and metrics tables from the University of Melbourne's Spartan experiments, or look up the raw files for a scenario.</p>
       <div class="actions">
         <a class="button primary" href="example.csv" download>Download sample comparison CSV</a>
         <a class="button secondary" href="../data/manifest.json" download>SHA-256 manifest</a>
@@ -33,7 +33,7 @@
     </section>
     <section class="example archive" id="raw-archives" aria-labelledby="archive-title">
       <h2 id="archive-title">Find raw files by scenario</h2>
-      <p>Look up release parts containing original request logs or GPU telemetry. Each part can contain files from several scenarios. The raw release has no indexed files for 73 valid catalogue scenarios.</p>
+      <p>Look up release parts containing request logs and telemetry, engine metrics, engine logs or run settings. Part names show the kind of file. Each part can contain files from several scenarios. There are 73 valid catalogue scenarios with no request or telemetry files.</p>
       <form id="archive-form" class="archive-form" role="search" aria-label="Raw archive lookup" hidden>
         <label for="archive-scenario">Scenario ID</label>
         <input id="archive-scenario" name="scenario" type="search" list="archive-scenarios"
@@ -57,7 +57,7 @@
       </div>
       <noscript><p>Enable JavaScript for scenario lookup or follow the raw download guide.</p></noscript>
       <div class="actions">
-        <a class="button secondary" href="https://github.com/ALInm2981/llm-gpu-sharing/releases/tag/v1.0.0">Open GitHub release</a>
+        <a class="button secondary" href="https://github.com/ALInm2981/llm-gpu-sharing/releases">Open GitHub releases</a>
         <a class="button secondary" href="../docs/raw-download.md">Raw download guide</a>
       </div>
     </section>
